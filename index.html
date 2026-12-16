@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HighVisc-GS</title>
+<meta name="description" content="HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ top bar ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="drop"></span>HighVisc-GS</a>
+    <nav>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#verification">Verification</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#ablation">Ablation</a>
+      <a href="#bibtex">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="accent">HighVisc-GS</span>: Physics-Aware Simulation of Highly Viscous Materials with 3D Gaussian Splatting</h1>
+    <p class="authors">
+      <span>Yidan Fan<sup>1</sup></span>
+      <span>Yihan Cao<sup>1</sup></span>
+      <span>Renjiao Yi<sup>1</sup></span>
+      <span>Kai Xu<sup>2</sup></span>
+      <span>Chenyang Zhu<sup>1</sup></span>
+    </p>
+    <p class="affils"><span><sup>1</sup>National University of Defense Technology</span><span><sup>2</sup>Chinese Academy of Sciences</span></p>
+    <div class="buttons">
+      <a class="btn disabled" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z M14 2v6h6" /></svg>Paper<span class="soon">soon</span></a>
+      <a class="btn disabled" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" /></svg>arXiv<span class="soon">soon</span></a>
+      <a class="btn disabled" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg>Code<span class="soon">soon</span></a>
+    </div>
+  </div>
+
+  <!-- reel: real simulation results, playing on load -->
+  <div class="reel" id="reel">
+    <figure><video data-src="assets/videos/scenes/honey_60.mp4" poster="assets/images/posters/honey_60.jpg" muted loop playsinline></video><figcaption>Honey lifted · 60 °C</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/fork_70.mp4" poster="assets/images/posters/fork_70.jpg" muted loop playsinline></video><figcaption>Cheese pulled · 70 °C</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/lift_a029.mp4" poster="assets/images/posters/lift_a029.jpg" muted loop playsinline></video><figcaption>Resin lifted · α = 0.29</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/roll_52.mp4" poster="assets/images/posters/roll_52.jpg" muted loop playsinline></video><figcaption>Dough rolled · 52 % water</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/candle_50.mp4" poster="assets/images/posters/candle_50.jpg" muted loop playsinline></video><figcaption>Candle · 50 °C</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/burger_70.mp4" poster="assets/images/posters/burger_70.jpg" muted loop playsinline></video><figcaption>Cheese melting · 70 °C</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/pull_52.mp4" poster="assets/images/posters/pull_52.jpg" muted loop playsinline></video><figcaption>Dough rope pulled · 52 %</figcaption></figure>
+    <figure><video data-src="assets/videos/scenes/stamp_52.mp4" poster="assets/images/posters/stamp_52.jpg" muted loop playsinline></video><figcaption>Dough stamped · 52 % water</figcaption></figure>
+  </div>
+  <p class="reel-note wrap">Honey, resin, dough, cheese and wax simulated with HighVisc-GS under tool actions and gravity.</p>
+</section>
+
+<!-- ============ abstract ============ -->
+<section id="abstract" class="section">
+  <div class="wrap narrow">
+    <h2>Abstract</h2>
+    <p>3D Gaussian Splatting (3DGS) is moving from static reconstruction toward interactive physical simulation, yet visually realistic results are not physically correct.
+    This gap is particularly evident for high-viscosity materials such as honey and dough, which are common in daily life and industry.
+    Their flow and large deformation under external actions, together with state-dependent material properties, make accurate dynamic prediction challenging for existing methods.
+    To this end, we present HighVisc-GS, a physics-aware 3DGS framework for high-viscosity materials.
+    At its core, a shared reference configuration unifies physical simulation and Gaussian appearance updates.
+    For physical simulation, a reference-anchored implicit material point method (MPM) solver preserves material connectivity under large deformation, supporting stable and accurate dynamic prediction across actions and physical states.
+    For Gaussian appearance, adaptive splitting in the same reference configuration creates particle-driven rendering primitives, maintaining visual continuity during deformation.
+    Quantitative physical verification shows that our simulations agree with analytical references and outperform existing Gaussian simulation methods.
+    Using independently measured material properties, HighVisc-GS also closely follows measured fluid spreading in a real-world experiment.</p>
+  </div>
+</section>
+
+<!-- ============ method ============ -->
+<section id="method" class="section tint">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="lead">A shared reference configuration unifies physical simulation and Gaussian appearance updates.</p>
+    <div class="tabs" data-tabs="method">
+      <button class="active" data-tab="anim">Animated overview</button>
+      <button data-tab="static">Framework figure</button>
+    </div>
+    <div class="panel card media active" data-panel="method:anim">
+      <video data-src="assets/videos/method.mp4" poster="assets/images/posters/method.jpg" muted playsinline controls class="autoplay-once"></video>
+    </div>
+    <div class="panel card media" data-panel="method:static">
+      <img loading="lazy" src="assets/images/pipeline.png" alt="HighVisc-GS framework">
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">1</span>
+        <h3>Shared reference configuration</h3>
+        <p>Particles are filled from the reconstructed Gaussians. Simulation and appearance both live in one reference space, so the rendering primitives follow the simulated material.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">2</span>
+        <h3>Reference-anchored implicit MPM</h3>
+        <p>Implicit viscosity anchored to the reference configuration preserves material connectivity under large deformation, across actions and physical states.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">3</span>
+        <h3>Adaptive Gaussian splitting</h3>
+        <p>Splitting in the same reference configuration creates particle-driven rendering primitives, maintaining visual continuity as threads stretch and thin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ results ============ -->
+<section id="results" class="section">
+  <div class="wrap">
+    <h2>Same action, different material states</h2>
+    <p class="lead">Same asset, same action: changing only the material state changes the dynamic response. Clips in a row play in sync.</p>
+    <div class="scene-picker" id="scene-picker"></div>
+    <div class="card scene-stage">
+      <div class="scene-head">
+        <h3 id="scene-title"></h3>
+        <div class="player-ctl">
+          <button id="sync-play" title="Play / pause">❚❚</button>
+          <button id="sync-restart" title="Restart">↺</button>
+          <button id="sync-speed" title="Playback speed">1×</button>
+        </div>
+        <p id="scene-caption" class="muted"></p>
+      </div>
+      <div class="scene-grid" id="scene-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ verification: analytical + real world ============ -->
+<section id="verification" class="section tint">
+  <div class="wrap">
+    <h2>Physical verification</h2>
+    <p class="lead">Our simulations are verified against analytical solutions and against a real-world experiment.</p>
+
+    <div class="subhead">
+      <span class="num">1</span>
+      <div><h3>Analytical solutions</h3><p class="muted">From constitutive stresses to macroscopic motion, compared with PhysGaussian.</p></div>
+    </div>
+    <div class="card verify">
+      <img loading="lazy" src="assets/images/verification.png" alt="Physical verification against analytical references and PhysGaussian">
+      <div class="verify-text">
+        <dl>
+          <dt>(a)</dt><dd>Trouton ratios of honey at four temperatures.</dd>
+          <dt>(b)</dt><dd>Extensional viscosity of shear-thinning dough (Cross model) at four extension rates, compared with PhysGaussian using constant viscosity.</dd>
+          <dt>(c)</dt><dd>Oldroyd-B start-up extension at Wi = 1.</dd>
+          <dt>(d)</dt><dd>Gravity-driven spreading under evolving states.</dd>
+        </dl>
+        <p class="muted small">Markers show the median, bars the 5–95% range; dashed lines are analytical predictions.</p>
+      </div>
+    </div>
+
+    <div class="subhead" id="real">
+      <span class="num">2</span>
+      <div><h3>Real-world honey spreading</h3><p class="muted">Independently measured viscosity and density are used directly; the simulated front follows real honey spreading on glass.</p></div>
+    </div>
+    <div class="card media">
+      <video data-src="assets/videos/real_honey.mp4" poster="assets/images/posters/real_honey.jpg" muted playsinline controls class="autoplay-once"></video>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="big">3.7%</span><span><b>Isothermal</b>, 24.4 °C<br>max. front-radius error</span></div>
+      <div class="stat"><span class="big">3.5%</span><span><b>Cooling</b>, 31.6 → 25.8 °C<br>max. front-radius error</span></div>
+      <div class="stat legend"><span><i class="ln red dash"></i>Ours</span><span><i class="ln dot"></i>Theory</span><span><i class="ln blue"></i>Real</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ comparison ============ -->
+<section id="comparison" class="section">
+  <div class="wrap">
+    <h2>Comparison with Gaussian simulation methods</h2>
+    <p class="lead">Top: ours. Bottom: each method's official solver with our renderer (PG+R, MeGAS+R), so only the physics differs.</p>
+    <div class="tabs" data-tabs="cmp">
+      <button class="active" data-tab="a">PhysGaussian · honey &amp; cheese</button>
+      <button data-tab="b">PhysGaussian · resin &amp; dough rope</button>
+      <button data-tab="c">PhysGaussian · candle &amp; rolling</button>
+      <button data-tab="m">MeGAS · candle &amp; burger</button>
+    </div>
+    <div class="panel card media active" data-panel="cmp:a"><video data-src="assets/videos/cmp_pg_a.mp4" poster="assets/images/posters/cmp_pg_a.jpg" muted loop playsinline controls></video></div>
+    <div class="panel card media" data-panel="cmp:b"><video data-src="assets/videos/cmp_pg_b.mp4" poster="assets/images/posters/cmp_pg_b.jpg" muted loop playsinline controls></video></div>
+    <div class="panel card media" data-panel="cmp:c"><video data-src="assets/videos/cmp_pg_c.mp4" poster="assets/images/posters/cmp_pg_c.jpg" muted loop playsinline controls></video></div>
+    <div class="panel card media" data-panel="cmp:m"><video data-src="assets/videos/cmp_megas.mp4" poster="assets/images/posters/cmp_megas.jpg" muted loop playsinline controls></video></div>
+  </div>
+</section>
+
+<!-- ============ ablation ============ -->
+<section id="ablation" class="section tint">
+  <div class="wrap">
+    <h2>Ablations</h2>
+    <p class="lead">Each variant changes one component of ours.</p>
+    <div class="tabs" data-tabs="abl">
+      <button class="active" data-tab="a">Physics solver · transfer &amp; wall</button>
+      <button data-tab="b">Physics solver · viscosity, step &amp; constraints</button>
+      <button data-tab="g">Gaussian appearance</button>
+    </div>
+    <div class="panel card media active" data-panel="abl:a"><video data-src="assets/videos/abl_a.mp4" poster="assets/images/posters/abl_a.jpg" muted loop playsinline controls></video></div>
+    <div class="panel card media" data-panel="abl:b"><video data-src="assets/videos/abl_b.mp4" poster="assets/images/posters/abl_b.jpg" muted loop playsinline controls></video></div>
+    <div class="panel card media" data-panel="abl:g">
+      <video data-src="assets/videos/abl_app.mp4" poster="assets/images/posters/abl_app.jpg" muted loop playsinline controls></video>
+      <p class="note">Same simulation state, re-rendered. Right strips show opacity: red = opacity below 0.5 inside the thread, blue = opacity outside the thread.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ bibtex ============ -->
+<section id="bibtex" class="section">
+  <div class="wrap narrow">
+    <h2>Citation</h2>
+    <div class="bib">
+      <button class="copy" id="copy-bib">Copy</button>
+<pre id="bib-text">@article{fan2026highviscgs,
+  title   = {HighVisc-GS: Physics-Aware Simulation of Highly Viscous Materials
+             with 3D Gaussian Splatting},
+  author  = {Fan, Yidan and Cao, Yihan and Yi, Renjiao and Xu, Kai and Zhu, Chenyang},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">HighVisc-GS project page · all videos are simulation results rendered with 3D Gaussian Splatting, except the real-honey recordings.</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
